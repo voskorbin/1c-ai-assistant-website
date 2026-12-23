@@ -14,7 +14,7 @@ const MODEL = '@cf/google/gemma-4-26b-a4b-it';
 
 // Sites allowed to call the bot from a browser. For local development put
 // DEV_ORIGIN=http://localhost:8000 into .dev.vars (not committed).
-const ALLOWED_ORIGINS = ['https://qhaton.github.io'];
+const ALLOWED_ORIGINS = ['https://qhaton.github.io', 'https://voskorbin.github.io'];
 
 const MAX_BODY_CHARS = 100_000;
 const MAX_MESSAGE_CHARS = 4000; // a longer question is rejected, longer history is cut
