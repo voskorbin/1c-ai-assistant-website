@@ -1,9 +1,9 @@
 {
   "scripts": {
-    "dev": "npx serve .",
+    "dev": "npx --yes serve@14 -l 8000 .",
     "deploy:worker": "wrangler deploy"
   },
   "devDependencies": {
-    "wrangler": "^4.113.0"
+    "wrangler": "^4.176.2"
   }
 }

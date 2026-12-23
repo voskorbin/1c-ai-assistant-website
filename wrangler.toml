@@ -1,0 +1,23 @@
+name = "1c-assistant"
+main = "src/worker.js"
+compatibility_date = "2026-07-01"
+
+# The chat model runs on Cloudflare Workers AI: no API keys to manage.
+[ai]
+binding = "AI"
+
+# At most 10 questions a minute from one IP address. The count is approximate
+# and kept separately in each Cloudflare location.
+[[ratelimits]]
+name = "CHAT_RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# Keeps logs, so errors can be read in the Cloudflare dashboard.
+[observability]
+enabled = true
+
+# Cloudflare builds other branches with `wrangler preview`, which requires this
+# block. It stays empty on purpose: previews get no AI access, so a public
+# preview address cannot use up the free quota.
+[previews]
